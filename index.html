@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crónica de la Familia Palencia Agea · 1370–2026</title>
+  <style>
+    :root {
+      --paper: #F7F4ED;
+      --paper-alt: #EFEAE0;
+      --ink: #1B1917;
+      --ink-muted: #5C554C;
+      --ink-faint: #847B6F;
+      --rule: #DAD2C4;
+      --rule-strong: #BFB4A2;
+      --accent: #7A232E;
+      --accent-hover: #5C1821;
+      --gallery-bg: #171513;
+      --base-size: 17px;
+      --measure: 66ch;
+    }
+
+    body.text-large { --base-size: 20px; }
+    body.text-xlarge { --base-size: 23px; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: var(--base-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif {
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a:hover { color: var(--accent-hover); }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* SVG ICONS */
+    .ico {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* MASTHEAD */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 244, 237, 0.96);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .masthead-top {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .pub-title {
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .pub-dates {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-left: 10px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-tab {
+      background: none;
+      border: none;
+      padding: 4px 0;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-tab:hover { color: var(--ink); }
+    .nav-tab.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+
+    .font-toggle {
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
+      padding: 4px 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .font-toggle:hover {
+      background: var(--paper-alt);
+      border-color: var(--ink);
+    }
+
+    /* CENTURY RULER (MACRO TIMELINE BAR) */
+    .ruler-wrap {
+      border-top: 1px solid var(--rule);
+      background: var(--paper);
+    }
+
+    .ruler {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(120px, 1fr));
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .ruler-item {
+      background: none;
+      border: none;
+      border-right: 1px solid var(--rule);
+      border-bottom: 2px solid transparent;
+      padding: 10px 12px 9px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .ruler-item:first-child { border-left: 1px solid var(--rule); }
+    .ruler-item:hover { background: var(--paper-alt); }
+    .ruler-item.active {
+      background: var(--paper-alt);
+      border-bottom-color: var(--accent);
+    }
+
+    .ruler-year {
+      display: block;
+      font-family: "Iowan Old Style", Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .ruler-item.active .ruler-year { color: var(--accent); }
+
+    .ruler-label {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* CONTAINER */
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px 96px;
+    }
+
+    /* OPENING EDITORIAL SPREAD */
+    .opening {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+      padding: 56px 0 52px;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .kicker {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .opening h1 {
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: clamp(32px, 4.4vw, 52px);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+      color: var(--ink);
+    }
+
+    .opening-lead {
+      font-size: 1.05em;
+      color: var(--ink-muted);
+      max-width: 54ch;
+      margin: 0 0 28px;
+    }
+
+    .opening-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .editorial-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .editorial-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .editorial-btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+    }
+    .editorial-btn-secondary:hover {
+      background: var(--paper-alt);
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .editorial-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .opening-plate {
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .opening-plate-frame {
+      background: var(--gallery-bg);
+      padding: 14px;
+      border: 1px solid var(--rule-strong);
+    }
+
+    .opening-plate img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+    }
+
+    .opening-plate figcaption {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+
+    /* CHAPTER ASYMMETRICAL EDITORIAL LAYOUT */
+    .chapter-section {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 52px;
+      padding: 56px 0 60px;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+    }
+
+    .chapter-rail {
+      position: sticky;
+      top: 126px;
+    }
+
+    .rail-roman {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .rail-year {
+      font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      font-size: 56px;
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+
+    .rail-span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule-strong);
+      margin-bottom: 14px;
+    }
+
+    .rail-meta {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .rail-meta dt {
+      font-size: 11px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-top: 12px;
+    }
+    .rail-meta dd {
+      margin: 2px 0 0;
+      color: var(--ink);
+    }
+
+    /* CHAPTER CONTENT COLUMN */
+    .chapter-main {
+      min-width: 0;
+    }
+
+    .chapter-title {
+      font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      font-size: clamp(26px, 3.3vw, 38px);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      margin: 0 0 18px;
+      max-width: 24ch;
+    }
+
+    .chapter-essay {
+      max-width: var(--measure);
+      color: var(--ink);
+      margin: 0 0 32px;
+    }
+
+    /* PRIMARY MUSEUM PLATE */
+    .plate-figure {
+      margin: 0 0 36px;
+      cursor: pointer;
+    }
+
+    .plate-frame {
+      position: relative;
+      background: var(--gallery-bg);
+      border: 1px solid var(--rule-strong);
+      overflow: hidden;
+    }
+
+    .plate-frame img {
+      display: block;
+      width: 100%;
+      max-height: 490px;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: opacity 0.2s ease;
+    }
+
+    .plate-frame.contain img {
+      object-fit: contain;
+      padding: 16px;
+      max-height: 500px;
+    }
+
+    .plate-figure:hover .plate-frame img { opacity: 0.93; }
+
+    .plate-expand {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(23, 21, 19, 0.78);
+      color: #F7F4ED;
+      border: 1px solid rgba(247, 244, 237, 0.3);
+      border-radius: 2px;
+    }
+
+    .plate-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 20px;
+      padding-top: 10px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    .plate-caption strong { color: var(--ink); font-weight: 600; }
+    .plate-num {
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    /* SUB-HEADING */
+    .subhead {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 40px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    /* SECONDARY PHOTOGRAPHS GRID (CLEAN EDITORIAL PLATES) */
+    .plates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px 20px;
+      margin-bottom: 12px;
+    }
+
+    .mini-plate {
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .mini-plate-frame {
+      position: relative;
+      background: var(--gallery-bg);
+      border: 1px solid var(--rule);
+      overflow: hidden;
+    }
+
+    .mini-plate-frame img {
+      display: block;
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      object-position: center 20%;
+      transition: opacity 0.18s ease;
+    }
+    .mini-plate:hover .mini-plate-frame img { opacity: 0.9; }
+
+    .mini-plate figcaption {
+      padding-top: 8px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+    .mini-plate figcaption strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    /* HIGHLIGHTS (EDITORIAL LEFT-RULE LIST, NO COLORED BOXES) */
+    .milestones {
+      list-style: none;
+      padding: 0 0 0 22px;
+      margin: 0 0 12px;
+      border-left: 2px solid var(--accent);
+      max-width: var(--measure);
+    }
+    .milestones li {
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+    .milestones li:last-child { margin-bottom: 0; }
+    .milestones strong { font-weight: 600; }
+
+    /* BIOGRAPHICAL REGISTER (DICTIONARY LIST, NOT NESTED CARDS) */
+    .register-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--rule);
+    }
+
+    .register-row {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 10px 24px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .register-gen {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+    .register-gen strong {
+      display: block;
+      font-family: "Iowan Old Style", Georgia, serif;
+      font-size: 15px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .register-info h4 {
+      font-family: "Iowan Old Style", Georgia, serif;
+      font-size: 1.08em;
+      font-weight: 700;
+      margin: 0 0 4px;
+      line-height: 1.3;
+    }
+
+    .register-place {
+      font-size: 0.88em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .register-bio {
+      margin: 0;
+      max-width: 60ch;
+      font-size: 0.94em;
+      color: var(--ink);
+    }
+
+    /* LINEAGE CONVERGENCE TABLE (CHAPTER 7) */
+    .lineage-ladder {
+      margin: 28px 0 32px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .ladder-step {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      gap: 8px 20px;
+      padding: 14px 4px;
+      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
+    }
+    .ladder-step:last-child { border-bottom: none; }
+    .ladder-era {
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .ladder-text strong {
+      font-family: "Iowan Old Style", Georgia, serif;
+      font-size: 1.04em;
+    }
+
+    /* CONTINUITY BRIDGE */
+    .continuity {
+      margin-top: 32px;
+      padding: 18px 0 18px 20px;
+      border-left: 2px solid var(--rule-strong);
+      font-family: "Iowan Old Style", Georgia, serif;
+      font-style: italic;
+      font-size: 1.03em;
+      color: var(--ink-muted);
+      max-width: var(--measure);
+    }
+    .continuity strong {
+      color: var(--ink);
+      font-style: normal;
+    }
+
+    /* REFERENCES */
+    .ref-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 22px;
+      font-size: 14px;
+    }
+
+    .ref-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+    }
+    .ref-link:hover { border-bottom-color: var(--accent); }
+
+    /* STEP NAVIGATION FOOTER */
+    .pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .pager-count {
+      font-size: 13.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* ARCHIVE COLOPHON */
+    .colophon {
+      padding: 48px 0 16px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 52px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    .colophon h3 {
+      font-family: "Iowan Old Style", Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .colophon p {
+      margin: 0 0 14px;
+      max-width: var(--measure);
+    }
+
+    /* ALBUM VIEW */
+    .album-header {
+      padding: 44px 0 28px;
+      border-bottom: 1px solid var(--rule-strong);
+      margin-bottom: 36px;
+    }
+
+    .album-header h2 {
+      font-family: "Iowan Old Style", Georgia, serif;
+      font-size: clamp(26px, 3.5vw, 38px);
+      font-weight: 400;
+      margin: 0 0 10px;
+    }
+
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 32px 24px;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(18, 16, 14, 0.96);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+
+    .lb-box {
+      max-width: 1020px;
+      width: 100%;
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lb-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #D7CEC0;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .lb-close {
+      background: none;
+      border: 1px solid rgba(247, 244, 237, 0.3);
+      color: #F7F4ED;
+      padding: 6px 12px;
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+    .lb-close:hover { background: rgba(247, 244, 237, 0.12); }
+
+    .lb-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0F0D0C;
+      border: 1px solid rgba(247, 244, 237, 0.14);
+      padding: 10px;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lb-meta {
+      color: #F7F4ED;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .lb-meta-title {
+      font-family: "Iowan Old Style", Georgia, serif;
+      font-size: 19px;
+      margin-bottom: 4px;
+    }
+    .lb-meta-desc { color: #D7CEC0; font-size: 14.5px; }
+    .lb-meta-credit { color: #9F9587; font-size: 12.5px; margin-top: 6px; }
+
+    .lb-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(247, 244, 237, 0.15);
+    }
+
+    .lb-btn {
+      background: none;
+      border: 1px solid rgba(247, 244, 237, 0.3);
+      color: #F7F4ED;
+      padding: 8px 16px;
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .lb-btn:hover { background: rgba(247, 244, 237, 0.12); color: #FFFFFF; }
+
+    @media (max-width: 900px) {
+      .opening { grid-template-columns: 1fr; gap: 30px; padding: 36px 0; }
+      .chapter-section { grid-template-columns: 1fr; gap: 24px; padding: 36px 0 42px; }
+      .chapter-rail { position: static; border-bottom: 1px solid var(--rule); padding-bottom: 18px; }
+      .rail-year { font-size: 42px; }
+      .colophon { grid-template-columns: 1fr; gap: 16px; }
+    }
+
+    @media (max-width: 600px) {
+      .masthead-top, .page { padding-left: 16px; padding-right: 16px; }
+      .ruler { padding: 0 12px; }
+      .register-row, .ladder-step { grid-template-columns: 1fr; gap: 4px; }
+      .pager .editorial-btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <div>
+        <a href="#inicio" class="pub-title" id="brand-link">Familia Palencia Agea</a>
+        <span class="pub-dates">1370 – 2026</span>
+      </div>
+
+      <nav class="nav-group" aria-label="Navegación principal">
+        <button id="tab-step" type="button" class="nav-tab active">Recorrido por etapas</button>
+        <button id="tab-all" type="button" class="nav-tab">Cronología completa</button>
+        <button id="tab-album" type="button" class="nav-tab">Archivo fotográfico (25)</button>
+        <button id="btn-font" type="button" class="font-toggle" aria-label="Cambiar tamaño de letra">A+ Letra</button>
+      </nav>
+    </div>
+
+    <div id="ruler-wrap" class="ruler-wrap">
+      <nav id="ruler" class="ruler" aria-label="Línea de tiempo por siglos"></nav>
+    </div>
+  </header>
+
+  <main id="inicio" class="page">
+
+    <!-- ASYMMETRICAL EDITORIAL OPENING -->
+    <section id="opening-section" class="opening">
+      <div>
+        <div class="kicker">Archivo Histórico y Genealógico · Diecinueve Generaciones</div>
+        <h1>Seis siglos de la familia Palencia Agea</h1>
+        <p class="opening-lead">
+          Un recorrido cronológico por casi 650 años de historia documentada entre Castilla, Sevilla, Italia, Veracruz, Colima y la Ciudad de México. Reúne los registros de archivos históricos y 25 retratos, pinturas y fotografías reales ligadas a cada generación.
+        </p>
+        <div class="opening-actions">
+          <button id="btn-begin" type="button" class="editorial-btn">
+            Iniciar en 1370
+            <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+          </button>
+          <button id="btn-to-agea" type="button" class="editorial-btn editorial-btn-secondary">
+            Ver el cuadro de los hermanos Agea (1847)
+          </button>
+        </div>
+      </div>
+
+      <figure id="opening-plate" class="opening-plate">
+        <div class="opening-plate-frame">
+          <img src="fotos_reales/16_hermanos_agea_cordero.jpg" alt="Los arquitectos hermanos Agea, óleo de Juan Cordero, 1847" />
+        </div>
+        <figcaption>
+          <strong>Lámina destacada.</strong> Juan Cordero, <em>Los arquitectos hermanos Agea</em>, óleo sobre tela, 1847. Retrato pintado en Italia de Juan Antonio Agea Guerrero de Cevallos y su hermano Ramón Agea.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- TIMELINE STAGE -->
+    <div id="stage"></div>
+
+    <!-- ARCHIVE COLOPHON -->
+    <footer class="colophon">
+      <h3>Fuentes y nota documental</h3>
+      <div>
+        <p>
+          La información histórica y genealógica de esta crónica procede exclusivamente de registros públicos y fondos académicos: Seminario de Genealogía Mexicana (IIH-UNAM), FamilySearch, Geneanet, Biblioteca Virtual Miguel de Cervantes, Real Academia de la Historia de España, Archivo Notarial de Xalapa (Universidad Veracruzana), Museo Nacional de Historia y Wikimedia Commons.
+        </p>
+        <p>
+          <strong>Nota de verificación familiar:</strong> Las generaciones IV a XIX (de 1906 hacia atrás hasta c. 1370) se documentan en archivos a partir del matrimonio en la Ciudad de México de Ignacio Francisco Palencia Guerrero (1906–1984) y Concepción Agea Hermosa (1907–1990). Consultar el acta civil de nacimiento de Juan Ignacio Palencia Agea en el Distrito Federal permite confirmar oficialmente el enlace entre la tercera y la cuarta generación.
+        </p>
+        <div class="ref-row">
+          <a class="ref-link" href="https://www.familysearch.org/es/" target="_blank" rel="noopener noreferrer">
+            FamilySearch (Registro Civil de México)
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+          <a class="ref-link" href="https://es.geneanet.org/" target="_blank" rel="noopener noreferrer">
+            Seminario de Genealogía Mexicana en Geneanet
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+          <a class="ref-link" href="https://commons.wikimedia.org/wiki/File:Juan_Cordero_003.JPG" target="_blank" rel="noopener noreferrer">
+            Ficha del óleo de Juan Cordero (1847)
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visor de lámina histórica">
+    <div class="lb-box">
+      <div class="lb-bar">
+        <span id="lb-counter">Lámina 1 de 25</span>
+        <button id="lb-close" type="button" class="lb-close">
+          Cerrar
+          <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="lb-stage">
+        <img id="lb-img" src="" alt="" />
+      </div>
+      <div class="lb-meta">
+        <div id="lb-title" class="lb-meta-title"></div>
+        <div id="lb-desc" class="lb-meta-desc"></div>
+        <div id="lb-credit" class="lb-meta-credit"></div>
+      </div>
+      <div class="lb-foot">
+        <button id="lb-prev" type="button" class="lb-btn">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          Anterior
+        </button>
+        <a id="lb-source" href="#" target="_blank" rel="noopener noreferrer" class="lb-btn">
+          Fuente original
+          <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+        <button id="lb-next" type="button" class="lb-btn">
+          Siguiente
+          <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ICONS = {
+      prev: `<svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>`,
+      next: `<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
+      ext:  `<svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>`,
+      zoom: `<svg class="ico" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>`
+    };
+
+    const CHAPTERS = [
+      {
+        roman: "I",
+        anchorYear: "1370",
+        span: "c. 1370 – 1505",
+        shortLabel: "Burgos y Sevilla",
+        era: "Baja Edad Media y Reyes Católicos",
+        generations: "Generaciones XIX a XVI",
+        place: "Calatayud, Burgos, Zamora y Sevilla, España",
+        title: "Mercaderes, tesoreros y letrados en el Reino de Castilla",
+        essay: "Los registros más antiguos del linaje se remontan a finales del siglo XIV en Burgos. La casa mercantil de los Maluenda —procedente de Calatayud, en Aragón— participó activamente en el comercio de lana hacia Flandes, Francia e Inglaterra. A través del matrimonio de Juan Garcés Rodríguez de Maluenda con María Núñez Ha-Leví, la familia quedó emparentada con dos de las figuras intelectuales y políticas más influyentes de la Castilla medieval: el obispo y canciller Pablo de Santa María y el humanista Alonso de Cartagena.",
+        containHero: false,
+        photos: [
+          {
+            src: "fotos_reales/04_catedral_burgos.jpg",
+            title: "Catedral de Burgos, fachada principal",
+            desc: "Centro religioso y urbano de Burgos, donde los Maluenda ejercieron como regidores y tesoreros de la Casa de la Moneda y donde descansan sus parientes Pablo de Santa María y Alonso de Cartagena.",
+            credit: "Wikimedia Commons · Catedral de Burgos",
+            sourceUrl: "https://es.wikipedia.org/wiki/Catedral_de_Burgos"
+          },
+          {
+            src: "fotos_reales/01_pablo_santa_maria.jpg",
+            title: "Don Pablo de Santa María (Shlomo Ha-Leví, c. 1351–1435)",
+            desc: "Hermano de María Núñez Ha-Leví (Generación XIX). Rabino mayor de Burgos convertido al cristianismo en 1391; llegó a ser Obispo de Burgos y Canciller Mayor de Castilla.",
+            credit: "Retrato histórico · Wikimedia Commons",
+            sourceUrl: "https://es.wikipedia.org/wiki/Pablo_de_Santa_Mar%C3%ADa"
+          },
+          {
+            src: "fotos_reales/02_alonso_cartagena.jpg",
+            title: "Don Alonso de Cartagena (1384–1456)",
+            desc: "Hijo de Pablo de Santa María y primo hermano de Álvar Rodríguez de Maluenda (Generación XVIII). Obispo de Burgos, diplomático en el Concilio de Basilea y figura central del humanismo castellano.",
+            credit: "Retrato histórico · Wikimedia Commons",
+            sourceUrl: "https://es.wikipedia.org/wiki/Alonso_de_Cartagena"
+          },
+          {
+            src: "fotos_reales/03_sepulcro_cartagena.jpg",
+            title: "Sepulcro de Alonso de Cartagena en la Capilla de la Visitación",
+            desc: "Obra gótica conservada en la Catedral de Burgos que testimonia el peso político y cultural del linaje Santa María–Cartagena–Maluenda.",
+            credit: "Wikimedia Commons · Catedral de Burgos",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:Alonso_de_Cartagena._Sepulcro_(Catedral_de_Burgos).jpg"
+          }
+        ],
+        milestones: [
+          "<strong>Comercio lanero europeo:</strong> Desde Burgos, los Maluenda integraron las redes mercantiles que exportaban lana castellana hacia los puertos de Flandes, Francia e Inglaterra.",
+          "<strong>Vínculo con Pablo de Santa María y Alonso de Cartagena:</strong> El matrimonio entre Juan Garcés de Maluenda y María Núñez Ha-Leví enlazó a la familia con dos obispos de Burgos, consejeros reales y escritores clave del siglo XV.",
+          "<strong>Administración real y justicia:</strong> Sus descendientes ocuparon puestos de confianza como regidores de Burgos, alcaides de Lara, tesoreros de la Casa de la Moneda de Burgos y juez de alzadas en Sevilla."
+        ],
+        people: [
+          {
+            gen: "Generación XIX",
+            years: "c. 1370 – 1430s",
+            name: "Juan Garcés Rodríguez de Maluenda «el Viejo» y María Núñez Ha-Leví",
+            place: "Calatayud (Aragón) y Burgos",
+            bio: "Patriarca de la casa mercantil de los Maluenda en Burgos. María Núñez era hermana carnal de Shlomo Ha-Leví (Don Pablo de Santa María, Obispo de Burgos y Canciller de Castilla)."
+          },
+          {
+            gen: "Generación XVIII",
+            years: "c. 1405 – 1470s",
+            name: "Álvar Rodríguez de Maluenda y Teresa Ruiz",
+            place: "Burgos, Reino de Castilla",
+            bio: "Hijo de Juan Garcés y María Núñez; primo hermano del humanista Alonso de Cartagena. Desempeñó los cargos de regidor de Burgos y alcaide de Lara."
+          },
+          {
+            gen: "Generación XVII",
+            years: "c. 1440 – 1500",
+            name: "Hernando de Maluenda y Ruiz y Dama Romero",
+            place: "Burgos y Salamanca",
+            bio: "Tesorero de la Casa de la Moneda de Burgos. En la misma generación, en Sevilla, figuran Gonzalo de Sotomayor y Francisca Alonso."
+          },
+          {
+            gen: "Generación XVI",
+            years: "c. 1465 – 1505",
+            name: "Lic. Pedro de Maluenda y Catalina de la Cadena y Martínez de Lerma",
+            place: "Burgos, Zamora y Sevilla",
+            bio: "Letrado castellano, corregidor de Zamora y juez de alzadas en Sevilla. Sus hijos adoptaron el apellido materno «de la Cadena» (entre ellos Luis de la Cadena, obispo electo de Almería, y Antonio). En Sevilla vivían también el bachiller Pedro Díaz de Sotomayor y Leonor de Torres."
+          }
+        ],
+        links: [
+          { label: "Pablo de Santa María (Wikipedia)", url: "https://es.wikipedia.org/wiki/Pablo_de_Santa_Mar%C3%ADa" },
+          { label: "Alonso de Cartagena (Wikipedia)", url: "https://es.wikipedia.org/wiki/Alonso_de_Cartagena" },
+          { label: "Catedral de Burgos en mapa", url: "https://www.google.com/maps/search/?api=1&query=Catedral+de+Burgos+Espa%C3%B1a" }
+        ],
+        continuity: "El hijo del licenciado Pedro de Maluenda y Catalina de la Cadena —<strong>Antonio de la Cadena Maluenda</strong>— nació en Sevilla y se embarcó hacia la Nueva España en 1524, trasladando el linaje a México."
+      },
+      {
+        roman: "II",
+        anchorYear: "1524",
+        span: "1524 – 1610",
+        shortLabel: "Nueva España",
+        era: "Fundación de la Ciudad de México virreinal",
+        generations: "Generaciones XV a XIII",
+        place: "Sevilla, Ciudad de México, Pachuca y Zacatecas",
+        title: "El cruce del Atlántico, la Calle de Cadena y las primeras minas de plata",
+        essay: "Apenas tres años después de la caída de Tenochtitlan, Antonio de la Cadena Maluenda zarpó desde el puerto de Sevilla hacia la Nueva España. En la capital virreinal ocupó puestos de gobierno y hacienda real, construyó la residencia que daría nombre a la histórica Calle de Cadena —hoy Venustiano Carranza— y junto con Francisca de Sotomayor poseyó la encomienda de Pachuca. En paralelo, otra rama castellana del linaje participó en la administración fiscal de la plata de Zacatecas.",
+        containHero: false,
+        photos: [
+          {
+            src: "fotos_reales/05_vista_sevilla_s16.jpg",
+            title: "Vista de la ciudad de Sevilla en el siglo XVI",
+            desc: "Óleo del siglo XVI que retrata el puerto fluvial de Sevilla y su tráfico hacia América en la época en que Antonio de la Cadena Maluenda partió rumbo a México.",
+            credit: "Atribuido a Alonso Sánchez Coello · Museo de América / Wikimedia Commons",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:Vista_de_la_ciudad_de_Sevilla,_Sevilla_en_el_siglo_XVI.jpg"
+          },
+          {
+            src: "fotos_reales/06_archivo_indias.jpg",
+            title: "Archivo General de Indias, Sevilla",
+            desc: "Repositorio histórico donde se resguardan las probanzas de méritos y expedientes del siglo XVI sobre Antonio de la Cadena, Francisca de Sotomayor y los primeros pobladores de la Nueva España.",
+            credit: "Wikimedia Commons · Sevilla",
+            sourceUrl: "https://es.wikipedia.org/wiki/Archivo_General_de_Indias"
+          },
+          {
+            src: "fotos_reales/07_catedral_cdmx.jpg",
+            title: "Catedral Metropolitana de la Ciudad de México",
+            desc: "En el Sagrario de la Catedral quedaron registrados sacramentos centrales de la familia: el bautizo de Baltasar de la Cadena (1540), el matrimonio Velázquez–Caballero (1606) y el de Joaquín de Hermosa (1777).",
+            credit: "Wikimedia Commons · Ciudad de México",
+            sourceUrl: "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_M%C3%A9xico"
+          },
+          {
+            src: "fotos_reales/08_zacatecas.jpg",
+            title: "Panorámica histórica de Zacatecas",
+            desc: "Centro minero donde Alonso Caballero (Generación XIV, originario de Tarancón, Cuenca) sirvió como el primer Factor de la Caja Real de Zacatecas.",
+            credit: "Wikimedia Commons · Zacatecas",
+            sourceUrl: "https://es.wikipedia.org/wiki/Zacatecas_(Zacatecas)"
+          },
+          {
+            src: "fotos_reales/09_real_del_monte.jpg",
+            title: "Comarca minera de Pachuca y Real del Monte, Hidalgo",
+            desc: "Región asociada a la encomienda de Pachuca que aportó Francisca de Sotomayor y heredó Baltasar de la Cadena Sotomayor.",
+            credit: "Wikimedia Commons · Hidalgo",
+            sourceUrl: "https://es.wikipedia.org/wiki/Pachuca_de_Soto"
+          }
+        ],
+        milestones: [
+          "<strong>Origen de la Calle de Cadena:</strong> La residencia levantada por Antonio de la Cadena en el Centro Histórico de la Ciudad de México dio su nombre durante siglos a la actual calle de Venustiano Carranza.",
+          "<strong>Gobierno y Real Hacienda:</strong> Antonio ejerció como oficial real, contador, factor, varias veces alcalde ordinario de la Ciudad de México y minero en Taxco y Sultepec.",
+          "<strong>Caja Real de Zacatecas:</strong> Alonso Caballero inauguró el cargo de primer Factor de la Caja Real de Zacatecas, pilar administrativo de la plata novohispana."
+        ],
+        people: [
+          {
+            gen: "Generación XV",
+            years: "c. 1495 – s. XVI",
+            name: "Antonio de la Cadena Maluenda y Francisca de Sotomayor",
+            place: "Sevilla → Ciudad de México y Pachuca",
+            bio: "Llegó a la Nueva España en 1524. Alcalde ordinario de la Ciudad de México, factor y tesorero de la Real Hacienda, minero y encomendero de Pachuca por su matrimonio con Francisca de Sotomayor (c. 1536)."
+          },
+          {
+            gen: "Generación XIV",
+            years: "Bap. 29 jul 1540",
+            name: "Baltasar de la Cadena Sotomayor y Mariana de Vargas",
+            place: "Ciudad de México y Pachuca",
+            bio: "Bautizado en el Sagrario de la Catedral de México; heredó la encomienda de Pachuca. Mariana era hija del comendador de la Orden de Cristo Juan Baeza de Herrera y de Inés de Vargas."
+          },
+          {
+            gen: "Generación XIV",
+            years: "Siglo XVI",
+            name: "Alonso Caballero y Catalina Sedeño",
+            place: "Tarancón (Cuenca) y El Espinar (Segovia) → Zacatecas",
+            bio: "Alonso fue el primer Factor de la Caja Real de Zacatecas. Padres de Mateo Caballero Sedeño."
+          },
+          {
+            gen: "Generación XIII",
+            years: "c. 1540 – 1620s",
+            name: "Mateo Caballero Sedeño y Francisca de la Cadena Vargas",
+            place: "Ciudad de México",
+            bio: "Unieron las ramas Caballero y de la Cadena. En paralelo vivieron Amaro Velázquez y María López (Torrubia del Campo, Cuenca), el capitán Diego de Orduña Luyando en Veracruz y el general Fernando de Sosa Suárez (Caballero de Santiago)."
+          }
+        ],
+        links: [
+          { label: "Calle Venustiano Carranza (antigua Calle de Cadena) en mapa", url: "https://www.google.com/maps/search/?api=1&query=Calle+Venustiano+Carranza+Centro+Historico+CDMX" },
+          { label: "Archivo General de Indias (Wikipedia)", url: "https://es.wikipedia.org/wiki/Archivo_General_de_Indias" },
+          { label: "Historia de Pachuca (Wikipedia)", url: "https://es.wikipedia.org/wiki/Pachuca_de_Soto" }
+        ],
+        continuity: "En 1606, <strong>Catalina Caballero de la Cadena</strong> contrajo matrimonio en la Catedral de México con el minero castellano <strong>Juan Velázquez de León</strong>, dando origen al apellido compuesto <em>Velázquez de la Cadena</em>."
+      },
+      {
+        roman: "III",
+        anchorYear: "1606",
+        span: "1606 – 1753",
+        shortLabel: "Siglo XVII · Sor Juana",
+        era: "Barroco Novohispano",
+        generations: "Generaciones XII a X",
+        place: "Ciudad de México, Zacualpan, Veracruz y Oaxaca",
+        title: "Minería, ingenios azucareros y el círculo de Sor Juana Inés de la Cruz",
+        essay: "A lo largo del siglo XVII, la familia Velázquez de la Cadena se consolidó entre las casas criollas más influyentes de la capital virreinal. Desde la fortuna minera en Zacualpan hasta la administración del ingenio azucarero de San Pedro de Buenavista en Veracruz, sus miembros ocuparon alcaldías, mandos militares y altos cargos eclesiásticos —destacando la estrecha relación de dos hermanos de la generación XI con Sor Juana Inés de la Cruz.",
+        containHero: true,
+        photos: [
+          {
+            src: "fotos_reales/10_sor_juana_cabrera.jpg",
+            title: "Miguel Cabrera, Retrato de Sor Juana Inés de la Cruz (1750)",
+            desc: "Obra emblemática conservada en el Castillo de Chapultepec. Pedro Velázquez de la Cadena —hermano carnal de Juan Velázquez de la Cadena (Generación XI)— costeó la dote religiosa de Sor Juana, y su hermano Fray Diego Velázquez de la Cadena mantuvo con ella un cercano vínculo intelectual.",
+            credit: "Museo Nacional de Historia, Castillo de Chapultepec · Wikimedia Commons",
+            sourceUrl: "https://es.wikipedia.org/wiki/Sor_Juana_In%C3%A9s_de_la_Cruz"
+          },
+          {
+            src: "fotos_reales/11_chapultepec.jpg",
+            title: "Castillo de Chapultepec — Museo Nacional de Historia",
+            desc: "Sede que resguarda el retrato de Sor Juana y que dos siglos más tarde volvería a cruzarse con la familia cuando el arquitecto Ramón Agea proyectó en 1866 la capilla imperial del Alcázar.",
+            credit: "Wikimedia Commons · Ciudad de México",
+            sourceUrl: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec"
+          },
+          {
+            src: "fotos_reales/12_veracruz_colonial.jpg",
+            title: "Arquitectura colonial en el estado de Veracruz",
+            desc: "Veracruz albergó el Ingenio San Pedro de Buenavista, propiedad de Antonio de Orduña Luyando y Juana María de Sosa (Generación XII), heredado luego a Juan Velázquez de la Cadena y Juana de Orduña.",
+            credit: "Wikimedia Commons · Veracruz",
+            sourceUrl: "https://es.wikipedia.org/wiki/Veracruz"
+          }
+        ],
+        milestones: [
+          "<strong>Mecenazgo a Sor Juana Inés de la Cruz:</strong> Pedro Velázquez de la Cadena (secretario de Gobernación y Guerra) pagó la dote de Sor Juana al ingresar al convento; su hermano Fray Diego Velázquez de la Cadena (teólogo y provincial agustino) promovió certámenes literarios y mantuvo trato cercano con la escritora.",
+          "<strong>Ingenio San Pedro de Buenavista:</strong> La alianza matrimonial con los Orduña y Sosa integró importantes propiedades azucareras en la región de Xalapa y Veracruz.",
+          "<strong>Enlace con la Casa de Gómez de Cervantes:</strong> En 1698 el capitán Diego Velázquez de la Cadena Orduña se casó con María Rosa de Cervantes Casaus."
+        ],
+        people: [
+          {
+            gen: "Generación XII",
+            years: "n. c. 1568 – s. XVII",
+            name: "Juan Velázquez de León y Catalina Caballero de la Cadena",
+            place: "Torrubia del Campo (Cuenca) → Zacualpan y CDMX",
+            bio: "Hidalgo castellano que hizo fortuna en las minas de plata de Zacualpan. Casados el 14 de abril de 1606 en el Sagrario de la Catedral de México; padres de Pedro, Fray Diego y Juan Velázquez de la Cadena."
+          },
+          {
+            gen: "Generación XII",
+            years: "1622 – 1640s",
+            name: "Antonio de Orduña Luyando y Juana María de Sosa y Farfán de los Godos",
+            place: "Ingenio San Pedro de Buenavista (Veracruz) y CDMX",
+            bio: "Antonio nació en el ingenio en 1622; Juana fue bautizada en la Ciudad de México en 1633 (hija del general Fernando de Sosa Suárez, Caballero de Santiago)."
+          },
+          {
+            gen: "Generación XI",
+            years: "1642 – 1729",
+            name: "Cap. Juan Velázquez de la Cadena y Juana de Orduña y Sosa",
+            place: "Ciudad de México, Veracruz, Miahuatlán y Tehuacán",
+            bio: "Capitán del Batallón de México, alcalde mayor de Miahuatlán y Tehuacán, y administrador del ingenio azucarero heredado por su esposa. Hermano carnal de Pedro y Fray Diego Velázquez de la Cadena."
+          },
+          {
+            gen: "Generación X",
+            years: "1668 – 1753",
+            name: "Cap. Diego Velázquez de la Cadena Orduña y María Rosa de Cervantes Casaus",
+            place: "Veracruz y Ciudad de México",
+            bio: "Caballero de la Orden de Santiago y teniente de maestre de campo general. Casados el 30 de julio de 1698 en la Ciudad de México; María Rosa era hija del capitán Gonzalo de Cervantes Casaus Altamirano y Castilla."
+          }
+        ],
+        links: [
+          { label: "Sor Juana Inés de la Cruz (Wikipedia)", url: "https://es.wikipedia.org/wiki/Sor_Juana_In%C3%A9s_de_la_Cruz" },
+          { label: "Castillo de Chapultepec (Wikipedia)", url: "https://es.wikipedia.org/wiki/Castillo_de_Chapultepec" },
+          { label: "Zacualpan, región minera (Wikipedia)", url: "https://es.wikipedia.org/wiki/Zacualpan_(Estado_de_M%C3%A9xico)" }
+        ],
+        continuity: "Mientras los descendientes de <strong>Diego Velázquez de la Cadena</strong> continuaban en la capital virreinal del siglo XVIII, en el occidente de México se consolidaba el tronco que da nombre a la familia: los <strong>Palencia de Colima</strong>."
+      },
+      {
+        roman: "IV",
+        anchorYear: "1745",
+        span: "c. 1745 – 1869",
+        shortLabel: "Colima e Italia",
+        era: "Ilustración y México Independiente",
+        generations: "Generaciones X a VII",
+        place: "Colima, Tecomán, Ciudad de México e Italia",
+        title: "El tronco Palencia en Colima, el General Agea y las raíces italianas",
+        essay: "Entre mediados del siglo XVIII y la primera mitad del XIX se desarrollan tres geografías que terminarán uniéndose en la Ciudad de México. En las parroquias de Colima y Tecomán quedan asentadas cinco generaciones de la familia Palencia; en la capital confluyen las casas Velázquez de la Cadena, Sierra, Hermosa y el linaje militar Agea; y en Italia viven Luigi Basset y Geltrude Pisoni, cuyo apellido pasará a México a inicios del siglo XIX.",
+        containHero: false,
+        photos: [
+          {
+            src: "fotos_reales/13_catedral_colima.jpg",
+            title: "Catedral Basílica Menor de Colima",
+            desc: "Referente histórico del centro de Colima, ciudad donde las actas de San Felipe de Jesús y parroquias vecinas documentan cinco generaciones continuas de la rama Palencia desde mediados del siglo XVIII.",
+            credit: "Wikimedia Commons · Colima",
+            sourceUrl: "https://es.wikipedia.org/wiki/Catedral_bas%C3%ADlica_menor_de_Colima"
+          },
+          {
+            src: "fotos_reales/14_volcan_colima.jpg",
+            title: "Volcán de Colima",
+            desc: "Paisaje característico de la región donde vivieron los Palencia Luna, Palencia Centeno, Palencia Herrera y Palencia Ochoa durante más de cien años.",
+            credit: "Wikimedia Commons · Colima",
+            sourceUrl: "https://es.wikipedia.org/wiki/Volc%C3%A1n_de_Colima"
+          },
+          {
+            src: "fotos_reales/15_tecoman_colima.jpg",
+            title: "Vista panorámica de Tecomán, Colima",
+            desc: "En Santiago Tecomán nació el 13 de diciembre de 1826 José Francisco Luciano Palencia Herrera (Generación VII), padre de catorce hijos junto con María Ramona Victoria Ochoa Barreto.",
+            credit: "Wikimedia Commons · Tecomán, Colima",
+            sourceUrl: "https://es.wikipedia.org/wiki/Tecom%C3%A1n"
+          }
+        ],
+        milestones: [
+          "<strong>Cinco generaciones Palencia en Colima:</strong> Los registros sacramentales de San Felipe de Jesús y Tecomán trazan la línea continua desde Antonio Marcos Palencia (c. 1745) hasta el traslado a la Ciudad de México a finales del siglo XIX.",
+          "<strong>Carrera militar en el México independiente:</strong> Juan Agea Chávez (†1869) alcanzó el grado de General; en la rama Velázquez de la Cadena destacó también el General José María Velázquez de la Cadena Sierra (1804–1878).",
+          "<strong>Origen italiano Basset–Pisoni:</strong> Luigi Basset y Geltrude Pisoni (Generación VIII) transmitieron la ascendencia italiana que se enlazaría con la familia Agea."
+        ],
+        people: [
+          {
+            gen: "Generaciones X–VII",
+            years: "c. 1745 – 1852",
+            name: "Línea Palencia de Colima y Tecomán",
+            place: "Colima y Santiago Tecomán",
+            bio: "Antonio Marcos Palencia y Gertrudis Luna (G. X) → Antonio Casimiro Palencia Luna y María Francisca Centeno Guedea (G. IX, m. 1795) → José Antonio Marcos Palencia Centeno (n. 1799) y Trinidad Herrera Alcaraz (G. VIII, m. 1820) → José Francisco Luciano Palencia Herrera (n. 1826, Tecomán) y María Ramona Victoria Ochoa Barreto (G. VII, m. 1852, padres de 14 hijos)."
+          },
+          {
+            gen: "Generaciones IX–VII",
+            years: "1699 – 1838",
+            name: "Velázquez de la Cadena, Sierra y Hermosa Oscois",
+            place: "Ciudad de México",
+            bio: "Juan Isidro Javier Velázquez de la Cadena Cervantes (n. 1699) → Diego Velázquez de la Cadena Atienza (c. 1765–1817) y María Guadalupe Sierra Ladrón de Guevara (n. 1772) → María del Consuelo Velázquez de la Cadena Sierra (n. c. 1801), casada en 1818 con Agustín Rafael Hermosa Oscois (c. 1782–1838). En paralelo: José Luis Peñarroja Andrade y Manuel Fuentes Altamirano."
+          },
+          {
+            gen: "Generación VII",
+            years: "†1869",
+            name: "General Juan Agea Chávez y María Bernardina Guerrero de Cevallos",
+            place: "Ciudad de México",
+            bio: "Hijo de José Agea y Juana Chávez. General del Ejército Mexicano; padre de los arquitectos Juan Antonio y Ramón Agea."
+          },
+          {
+            gen: "Generaciones VIII–VII",
+            years: "c. 1765 – 1819",
+            name: "Luigi Basset y Geltrude Pisoni → Pedro Basset y Cristina Garnier",
+            place: "Italia → México",
+            bio: "Pedro Basset contrajo matrimonio en 1819 con Cristina Garnier; padres de Rosa Luisa Geltrude Basset Garnier."
+          }
+        ],
+        links: [
+          { label: "Historia de Colima (Wikipedia)", url: "https://es.wikipedia.org/wiki/Colima" },
+          { label: "Tecomán, Colima (Wikipedia)", url: "https://es.wikipedia.org/wiki/Tecom%C3%A1n" },
+          { label: "Santiago Tecomán en mapa", url: "https://www.google.com/maps/search/?api=1&query=Tecoman+Colima+Mexico" }
+        ],
+        continuity: "El hijo del General Juan Agea Chávez —<strong>Juan Antonio Agea Guerrero de Cevallos</strong>— obtuvo en 1846 una pensión de la Academia de San Carlos para estudiar arquitectura en Roma junto con su hermano Ramón."
+      },
+      {
+        roman: "V",
+        anchorYear: "1847",
+        span: "1827 – 1895",
+        shortLabel: "Hermanos Agea",
+        era: "Arquitectura monumental del siglo XIX",
+        generations: "Generación VI (Rama Agea · Basset)",
+        place: "Roma (Italia) y Ciudad de México",
+        title: "Los arquitectos Juan y Ramón Agea: el cuadro de 1847, Roma y los monumentos de México",
+        essay: "Formados inicialmente en el Colegio Militar, Juan Antonio Agea Guerrero de Cevallos y su hermano Ramón fueron enviados a Roma en 1846 como pensionados de la Academia de San Carlos. Durante esa estancia en Italia, el pintor mexicano Juan Cordero los inmortalizó en el óleo de 1847 que hoy pertenece al patrimonio artístico nacional. De vuelta en México en 1853, ambos dejaron su firma en recintos clave del país y dedicaron décadas a la docencia.",
+        containHero: true,
+        photos: [
+          {
+            src: "fotos_reales/16_hermanos_agea_cordero.jpg",
+            title: "Juan Cordero, Los arquitectos hermanos Agea (Óleo sobre tela, 1847)",
+            desc: "Retrato pintado en Italia en 1847 de Juan Antonio Agea Guerrero de Cevallos (n. 1827) y su hermano Ramón Agea (n. 1828), hijos del General Juan Agea Chávez.",
+            credit: "Óleo de Juan Cordero, 1847 · Colección Banamex / Wikimedia Commons",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:Juan_Cordero_003.JPG"
+          },
+          {
+            src: "fotos_reales/17_foro_romano.jpg",
+            title: "Foro Romano, Roma",
+            desc: "Entre 1846 y 1853, Juan y Ramón Agea realizaron en Roma levantamientos arqueológicos y dibujos de monumentos clásicos bajo la tutela de maestros italianos; sus láminas se enviaron a México como modelos para la Academia de San Carlos.",
+            credit: "Wikimedia Commons · Roma, Italia",
+            sourceUrl: "https://es.wikipedia.org/wiki/Foro_Romano"
+          },
+          {
+            src: "fotos_reales/18_academia_san_carlos.jpg",
+            title: "Academia de San Carlos, Ciudad de México",
+            desc: "Institución que becó a ambos hermanos y los distinguió como Arquitectos Académicos de Mérito. Juan Agea impartió aquí durante 33 años ininterrumpidos la cátedra de órdenes clásicos de arquitectura.",
+            credit: "Wikimedia Commons · Centro Histórico, CDMX",
+            sourceUrl: "https://es.wikipedia.org/wiki/Academia_de_San_Carlos"
+          },
+          {
+            src: "fotos_reales/19_palacio_nacional.jpg",
+            title: "Palacio Nacional de México",
+            desc: "Entre 1864 y 1867 Juan y Ramón Agea intervinieron en las escalinatas monumentales del Palacio Nacional (incluida la llamada Escalera de la Emperatriz) y posteriormente en las ampliaciones de Hacienda y Guerra.",
+            credit: "Wikimedia Commons · Zócalo, CDMX",
+            sourceUrl: "https://es.wikipedia.org/wiki/Palacio_Nacional_(M%C3%A9xico)"
+          },
+          {
+            src: "fotos_reales/20_monumento_cuauhtemoc.jpg",
+            title: "Monumento a Cuauhtémoc, Paseo de la Reforma",
+            desc: "Tras el fallecimiento del ingeniero Francisco M. Jiménez, la dirección y conclusión de esta obra monumental pasó al arquitecto Ramón Agea hasta su inauguración en 1887.",
+            credit: "Wikimedia Commons · Paseo de la Reforma, CDMX",
+            sourceUrl: "https://es.wikipedia.org/wiki/Monumento_a_Cuauht%C3%A9moc"
+          },
+          {
+            src: "fotos_reales/21_antigua_basilica.jpg",
+            title: "Antigua Basílica / Colegiata de Guadalupe",
+            desc: "En 1895 Juan Agea participó en la ampliación de la sección norte de la histórica Colegiata de Guadalupe.",
+            credit: "Wikimedia Commons · Villa de Guadalupe, CDMX",
+            sourceUrl: "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Santa_Mar%C3%ADa_de_Guadalupe"
+          }
+        ],
+        milestones: [
+          "<strong>Retrato por Juan Cordero (1847):</strong> Considerado una de las piezas más notables del retrato académico mexicano del siglo XIX.",
+          "<strong>Obras monumentales en la Ciudad de México:</strong> Escalinatas de Palacio Nacional (1864–1867), ampliación de la Colegiata de Guadalupe (1895), Casa-Taller Sarre en 5 de Mayo, Monumento a Cuauhtémoc (Ramón Agea, 1887) y proyectos en el Alcázar de Chapultepec.",
+          "<strong>33 años de cátedra:</strong> Juan Agea enseñó durante más de tres décadas en la Academia de San Carlos y fue profesor de dibujo en la Escuela Nacional Preparatoria desde 1868."
+        ],
+        people: [
+          {
+            gen: "Generación VI",
+            years: "n. 1827",
+            name: "Arq. Juan Antonio Agea Guerrero de Cevallos",
+            place: "Ciudad de México · Roma (1846–1853)",
+            bio: "Hijo del General Juan Agea Chávez y de María Bernardina Guerrero de Cevallos. Arquitecto Académico de Mérito, autor de intervenciones en Palacio Nacional y la Colegiata de Guadalupe, y maestro por 33 años en San Carlos."
+          },
+          {
+            gen: "Generación VI",
+            years: "n. c. 1829",
+            name: "Rosa Luisa Geltrude Basset Garnier",
+            place: "Ascendencia italiana · Ciudad de México",
+            bio: "Hija de Pedro Basset y Cristina Garnier; nieta de Luigi Basset y Geltrude Pisoni. Esposa del arquitecto Juan Agea; madre de Ramón Agea Basset y del también arquitecto Juan Agea Basset (n. 1861)."
+          }
+        ],
+        links: [
+          { label: "Ficha del cuadro de Juan Cordero (Wikimedia Commons)", url: "https://commons.wikimedia.org/wiki/File:Juan_Cordero_003.JPG" },
+          { label: "Monumento a Cuauhtémoc (Wikipedia)", url: "https://es.wikipedia.org/wiki/Monumento_a_Cuauht%C3%A9moc" },
+          { label: "Academia de San Carlos (Wikipedia)", url: "https://es.wikipedia.org/wiki/Academia_de_San_Carlos" },
+          { label: "Palacio Nacional en mapa", url: "https://www.google.com/maps/search/?api=1&query=Palacio+Nacional+Ciudad+de+Mexico" }
+        ],
+        continuity: "El hijo del arquitecto Juan Agea y Rosa Basset —<strong>Ramón Agea Basset (1867–1926)</strong>— contrajo matrimonio en 1894 con la hija de un destacado científico e ingeniero egresado del Palacio de Minería."
+      },
+      {
+        roman: "VI",
+        anchorYear: "1857",
+        span: "1829 – 1952",
+        shortLabel: "Palacio de Minería",
+        era: "Ciencia, Minería y Porfiriato",
+        generations: "Generaciones VI y V",
+        place: "Ciudad de México y Colima",
+        title: "El ingeniero del Palacio de Minería y la convergencia de familias en la capital",
+        essay: "En paralelo a la trayectoria de los arquitectos Agea, Francisco de Paula Hermosa Velázquez de la Cadena egresó en 1849 del Colegio de Minería y publicó en 1857 uno de los tratados técnicos más reimpresos de la minería mexicana decimonónica. En la siguiente generación, su hija se casó con Ramón Agea Basset, mientras la rama Palencia Llerena concluía su traslado desde Colima hacia la Ciudad de México.",
+        containHero: false,
+        photos: [
+          {
+            src: "fotos_reales/22_palacio_mineria_fachada.jpg",
+            title: "Palacio de Minería, Calle de Tacuba, Ciudad de México",
+            desc: "Sede histórica del Colegio de Minería donde se tituló como ensayador en 1849 Francisco de Paula Hermosa Velázquez de la Cadena.",
+            credit: "Wikimedia Commons · Centro Histórico, CDMX",
+            sourceUrl: "https://es.wikipedia.org/wiki/Palacio_de_Miner%C3%ADa"
+          },
+          {
+            src: "fotos_reales/23_palacio_mineria_patio.jpg",
+            title: "Patio Principal del Palacio de Minería",
+            desc: "Claustro neoclásico proyectado por Manuel Tolsá —y restaurado en 1866 con intervención de Ramón Agea— donde se formó el autor del Manual de laboreo de minas y beneficio de metales (1857).",
+            credit: "Wikimedia Commons · Palacio de Minería",
+            sourceUrl: "https://es.wikipedia.org/wiki/Palacio_de_Miner%C3%ADa"
+          },
+          {
+            src: "fotos_reales/24_san_ildefonso.jpg",
+            title: "Antiguo Colegio de San Ildefonso (Escuela Nacional Preparatoria)",
+            desc: "Recinto fundacional de la Escuela Nacional Preparatoria (UNAM), donde Juan y Ramón Agea impartieron clases de dibujo desde 1868.",
+            credit: "Wikimedia Commons · Centro Histórico, CDMX",
+            sourceUrl: "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso"
+          }
+        ],
+        milestones: [
+          "<strong>Un manual científico publicado en París y México:</strong> En 1857 Francisco de Paula Hermosa publicó el <em>Manual de laboreo de minas y beneficio de metales, dispuesto para uso de los mineros y azogueros de la República Mejicana</em>, con ediciones en 1857, 1862, 1871 y 1889 en la <em>Enciclopedia Popular Mejicana</em>.",
+          "<strong>Continuidad minera de tres siglos:</strong> Desde Zacualpan, Pachuca y Zacatecas en el siglo XVI hasta la ingeniería moderna del Colegio de Minería en el XIX.",
+          "<strong>Alianza Agea–Hermosa (1894):</strong> El matrimonio de Ramón Agea Basset y María de la Concepción Hermosa Fuentes enlazó directamente ambas tradiciones intelectuales."
+        ],
+        people: [
+          {
+            gen: "Generación VI",
+            years: "n. 1829",
+            name: "Ing. Francisco de Paula Hermosa Velázquez de la Cadena y Magdalena Fuentes Peñarroja",
+            place: "Ciudad de México (m. 1868)",
+            bio: "Ingeniero de minas, metalurgista y escritor científico egresado del Colegio de Minería en 1849. Hijo de Agustín Rafael Hermosa Oscois y María del Consuelo Velázquez de la Cadena Sierra."
+          },
+          {
+            gen: "Generación V",
+            years: "1867 – 1952",
+            name: "Ramón Agea Basset y María de la Concepción del Consuelo Hermosa Fuentes",
+            place: "Ciudad de México (m. 1894)",
+            bio: "Ramón (1867–1926, hijo del arquitecto Juan Agea) y Concepción (1868–1952, hija del ingeniero Francisco de Paula Hermosa) tuvieron siete hijos documentados, entre ellos Rosa y Concepción Agea Hermosa."
+          },
+          {
+            gen: "Generación VI",
+            years: "n. 1853",
+            name: "Francisco Cristóbal Palencia Ochoa y Ramona Tranquilina Llerena Mosqueida",
+            place: "Colima, México (m. 17 may 1875)",
+            bio: "Primogénito de los catorce hermanos Palencia Ochoa; junto con Ramona Llerena tuvo siete hijos documentados."
+          },
+          {
+            gen: "Generación V",
+            years: "n. 1881",
+            name: "José Salvador Palencia Llerena y María Guadalupe Guerrero Fernández",
+            place: "Colima → Distrito Federal",
+            bio: "Consolidaron la presencia de la familia Palencia en la Ciudad de México; padres de Ignacio Francisco Palencia Guerrero."
+          }
+        ],
+        links: [
+          { label: "Palacio de Minería (Wikipedia)", url: "https://es.wikipedia.org/wiki/Palacio_de_Miner%C3%ADa" },
+          { label: "Antiguo Colegio de San Ildefonso (Wikipedia)", url: "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso" },
+          { label: "Palacio de Minería en mapa", url: "https://www.google.com/maps/search/?api=1&query=Palacio+de+Mineria+Ciudad+de+Mexico" }
+        ],
+        continuity: "En <strong>1933</strong>, en la Ciudad de México, el matrimonio entre <strong>Ignacio Francisco Palencia Guerrero</strong> y <strong>Concepción Agea Hermosa</strong> reunió finalmente la línea Palencia de Colima con toda la trayectoria capitalina y europea."
+      },
+      {
+        roman: "VII",
+        anchorYear: "1933",
+        span: "1906 – 2026",
+        shortLabel: "Siglo XX y Presente",
+        era: "Ciudad de México Contemporánea",
+        generations: "Generaciones IV a I",
+        place: "Distrito Federal / Ciudad de México",
+        title: "La familia Palencia Agea en el siglo XX y su descendencia actual",
+        essay: "Seis siglos y medio después de los mercaderes de Burgos, las ramas de Castilla, Sevilla, Italia, Veracruz, Colima y el Centro Histórico convergen en el siglo XX mexicano con la familia Palencia Agea. Este último tramo enlaza los archivos históricos con la memoria viva de la familia.",
+        containHero: false,
+        showLadder: true,
+        photos: [
+          {
+            src: "fotos_reales/25_zocalo_cdmx.jpg",
+            title: "Plaza de la Constitución y Centro Histórico de la Ciudad de México",
+            desc: "Escenario de cinco siglos de presencia familiar en la capital: desde 1524 hasta la unión en 1933 de Ignacio Francisco Palencia Guerrero y Concepción Agea Hermosa, y el nacimiento en el Distrito Federal de Juan Ignacio Palencia Agea y Blanca Hidalgo de la Mancha.",
+            credit: "Wikimedia Commons · Ciudad de México",
+            sourceUrl: "https://es.wikipedia.org/wiki/Centro_Hist%C3%B3rico_de_la_Ciudad_de_M%C3%A9xico"
+          }
+        ],
+        milestones: [
+          "<strong>Matrimonio Palencia–Agea (1933):</strong> Ignacio Francisco Palencia Guerrero (1906–1984) y Concepción Agea Hermosa (1907–1990) formalizaron en la Ciudad de México la unión de ambos apellidos.",
+          "<strong>Doble vínculo entre ambas familias:</strong> En 1927, Rosa Agea Hermosa (hermana de Concepción) había casado también con Manuel Escamilla Palencia (nacido en Colima en 1902).",
+          "<strong>Archivo abierto para las generaciones recientes:</strong> Queda espacio abierto para incorporar fotografías familiares, fechas exactas y la investigación futura de las ramas Hidalgo de la Mancha, Lecourtois e Islas."
+        ],
+        people: [
+          {
+            gen: "Generación IV",
+            years: "1906 – 1990",
+            name: "Ignacio Francisco Palencia Guerrero y Concepción Agea Hermosa",
+            place: "Ciudad de México (m. 1933)",
+            bio: "Ignacio (1906–1984) y Concepción (12 jun 1907–1990). En los índices públicos de FamilySearch figuran sus hijos Marta (1934–2015) y Salvador Palencia Agea (1937–1980). El acta civil de nacimiento de Juan Ignacio Palencia Agea permitirá confirmar formalmente su filiación directa en esta familia."
+          },
+          {
+            gen: "Generación III",
+            years: "Siglo XX",
+            name: "Juan Ignacio Palencia Agea y Blanca Hidalgo de la Mancha",
+            place: "Distrito Federal (Ciudad de México)",
+            bio: "Ambos nacidos en el Distrito Federal; padres de la rama Palencia Hidalgo."
+          },
+          {
+            gen: "Generación II",
+            years: "Siglo XX – XXI",
+            name: "Heidy Lucía Palencia Hidalgo y Adrián Lecourtois Islas",
+            place: "México",
+            bio: "Unión de la rama Palencia Hidalgo con la familia Lecourtois Islas (hijos de Augusto Lecourtois y Elena Islas)."
+          },
+          {
+            gen: "Generación I",
+            years: "Presente (2026)",
+            name: "Descendencia Lecourtois Palencia y generación actual de la familia Palencia",
+            place: "México",
+            bio: "Decimonovena generación documentada de una historia continua de 650 años entre Europa y México."
+          }
+        ],
+        links: [
+          { label: "Buscar actas en FamilySearch", url: "https://www.familysearch.org/es/" },
+          { label: "Seminario de Genealogía en Geneanet", url: "https://es.geneanet.org/" }
+        ],
+        continuity: "Este archivo abarca diecinueve generaciones documentadas (1370–2026) y puede ampliarse con fotografías familiares y actas de las generaciones más recientes."
+      }
+    ];
+
+    // Flatten plates for numbering and Lightbox
+    const ALL_PLATES = [];
+    let plateSeq = 1;
+    CHAPTERS.forEach((ch, cIdx) => {
+      ch.photos.forEach(ph => {
+        ph.plateNumber = plateSeq++;
+        ALL_PLATES.push({
+          ...ph,
+          chapterRoman: ch.roman,
+          chapterLabel: ch.shortLabel,
+          chapterSpan: ch.span,
+          chapterIdx: cIdx
+        });
+      });
+    });
+
+    // STATE
+    let viewMode = "step"; // "step" | "all" | "album"
+    let currentIdx = 0;
+    let textScale = 0; // 0 = normal, 1 = large, 2 = xlarge
+    let lbIdx = 0;
+
+    const textLabels = ["A+ Letra", "A+ Grande", "A+ Muy grande"];
+    const textClasses = ["", "text-large", "text-xlarge"];
+
+    function openLightbox(index) {
+      lbIdx = (index + ALL_PLATES.length) % ALL_PLATES.length;
+      const p = ALL_PLATES[lbIdx];
+      document.getElementById("lb-counter").textContent = `Lámina ${p.plateNumber} de ${ALL_PLATES.length} · Capítulo ${p.chapterRoman} (${p.chapterLabel})`;
+      document.getElementById("lb-img").src = p.src;
+      document.getElementById("lb-img").alt = p.title;
+      document.getElementById("lb-title").textContent = p.title;
+      document.getElementById("lb-desc").textContent = p.desc;
+      document.getElementById("lb-credit").textContent = p.credit;
+      document.getElementById("lb-source").href = p.sourceUrl;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function openLightboxByPlate(plateNumber) {
+      const idx = ALL_PLATES.findIndex(p => p.plateNumber === plateNumber);
+      openLightbox(idx >= 0 ? idx : 0);
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    function renderRuler() {
+      const wrap = document.getElementById("ruler-wrap");
+      wrap.style.display = viewMode === "album" ? "none" : "block";
+      const ruler = document.getElementById("ruler");
+      ruler.innerHTML = CHAPTERS.map((ch, idx) => `
+        <button type="button" class="ruler-item ${viewMode === "step" && idx === currentIdx ? "active" : ""}" data-ridx="${idx}">
+          <span class="ruler-year">${ch.anchorYear}</span>
+          <span class="ruler-label">${ch.roman}. ${ch.shortLabel}</span>
+        </button>
+      `).join("");
+
+      ruler.querySelectorAll(".ruler-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.ridx);
+          currentIdx = idx;
+          if (viewMode === "step") {
+            render();
+            document.getElementById("stage").scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            renderRuler();
+            const target = document.getElementById("cap-" + idx);
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    }
+
+    function renderChapter(ch, idx) {
+      const prev = idx > 0 ? CHAPTERS[idx - 1] : null;
+      const next = idx < CHAPTERS.length - 1 ? CHAPTERS[idx + 1] : null;
+      const hero = ch.photos[0];
+      const extras = ch.photos.slice(1);
+
+      const extrasHtml = extras.length
+        ? `
+          <div class="subhead">Archivo gráfico de la época (${extras.length} láminas)</div>
+          <div class="plates-grid">
+            ${extras.map(ph => `
+              <figure class="mini-plate" data-plate="${ph.plateNumber}">
+                <div class="mini-plate-frame">
+                  <img src="${ph.src}" alt="${ph.title}" loading="lazy" />
+                  <span class="plate-expand" aria-hidden="true">${ICONS.zoom}</span>
+                </div>
+                <figcaption>
+                  <span class="plate-num">Lámina ${ph.plateNumber}</span>
+                  <strong>${ph.title}</strong>
+                  ${ph.desc}
+                </figcaption>
+              </figure>
+            `).join("")}
+          </div>
+        `
+        : "";
+
+      const ladderHtml = ch.showLadder
+        ? `
+          <div class="subhead">Síntesis de continuidad · 1370 a 2026</div>
+          <div class="lineage-ladder">
+            <div class="ladder-step">
+              <div class="ladder-era">Gen. XIX – XVI</div>
+              <div class="ladder-text"><strong>Burgos y Sevilla (c. 1370 – 1505)</strong> — Juan Garcés de Maluenda y María Núñez Ha-Leví hasta el licenciado Pedro de Maluenda y Catalina de la Cadena.</div>
+            </div>
+            <div class="ladder-step">
+              <div class="ladder-era">Gen. XV – X</div>
+              <div class="ladder-text"><strong>Nueva España y Veracruz (1524 – 1753)</strong> — Antonio de la Cadena Maluenda, Calle de Cadena, minas de Zacualpan, Ingenio San Pedro de Buenavista y los Velázquez de la Cadena.</div>
+            </div>
+            <div class="ladder-step">
+              <div class="ladder-era">Gen. X – V</div>
+              <div class="ladder-text"><strong>Colima, Roma y Ciudad de México (1745 – 1952)</strong> — Cinco generaciones Palencia en Colima y Tecomán; el arquitecto Juan Agea (cuadro de 1847) y el ingeniero Francisco de Paula Hermosa (Palacio de Minería).</div>
+            </div>
+            <div class="ladder-step">
+              <div class="ladder-era">Gen. IV · 1933</div>
+              <div class="ladder-text"><strong>Ignacio Francisco Palencia Guerrero (1906–1984) y Concepción Agea Hermosa (1907–1990)</strong> — Matrimonio en la Ciudad de México que une ambas líneas.</div>
+            </div>
+            <div class="ladder-step">
+              <div class="ladder-era">Gen. III</div>
+              <div class="ladder-text"><strong>Juan Ignacio Palencia Agea y Blanca Hidalgo de la Mancha</strong> — Nacidos en el Distrito Federal.</div>
+            </div>
+            <div class="ladder-step">
+              <div class="ladder-era">Gen. II – I</div>
+              <div class="ladder-text"><strong>Heidy Lucía Palencia Hidalgo y Adrián Lecourtois Islas</strong> — Generación contemporánea de la familia Palencia y Lecourtois Palencia.</div>
+            </div>
+          </div>
+        `
+        : "";
+
+      const pagerHtml = viewMode === "step"
+        ? `
+          <div class="pager">
+            <button type="button" class="editorial-btn editorial-btn-secondary" data-go="${idx - 1}" ${!prev ? "disabled" : ""}>
+              ${ICONS.prev}
+              ${prev ? `Anterior: ${prev.shortLabel}` : "Inicio"}
+            </button>
+            <span class="pager-count">Capítulo ${ch.roman} de VII</span>
+            ${next
+              ? `<button type="button" class="editorial-btn" data-go="${idx + 1}">Siguiente: ${next.shortLabel} ${ICONS.next}</button>`
+              : `<button type="button" class="editorial-btn" data-go="0">Volver al Capítulo I (1370) ${ICONS.next}</button>`
+            }
+          </div>
+        `
+        : "";
+
+      return `
+        <section id="cap-${idx}" class="chapter-section">
+          <aside class="chapter-rail">
+            <div class="rail-roman">Capítulo ${ch.roman}</div>
+            <div class="rail-year">${ch.anchorYear}</div>
+            <div class="rail-span">${ch.span}</div>
+            <dl class="rail-meta">
+              <dt>Época</dt>
+              <dd>${ch.era}</dd>
+              <dt>Generaciones</dt>
+              <dd>${ch.generations}</dd>
+              <dt>Territorio</dt>
+              <dd>${ch.place}</dd>
+            </dl>
+          </aside>
+
+          <div class="chapter-main">
+            <h2 class="chapter-title">${ch.title}</h2>
+            <p class="chapter-essay">${ch.essay}</p>
+
+            <figure class="plate-figure" data-plate="${hero.plateNumber}">
+              <div class="plate-frame ${ch.containHero ? "contain" : ""}">
+                <img src="${hero.src}" alt="${hero.title}" />
+                <span class="plate-expand" aria-hidden="true">${ICONS.zoom}</span>
+              </div>
+              <figcaption class="plate-caption">
+                <div>
+                  <span class="plate-num">Lámina ${hero.plateNumber}</span>
+                  <strong>${hero.title}.</strong> ${hero.desc}
+                </div>
+                <div style="color:var(--ink-faint); font-size:12.5px;">${hero.credit}</div>
+              </figcaption>
+            </figure>
+
+            ${ladderHtml}
+            ${extrasHtml}
+
+            <div class="subhead">Hitos históricos y vínculos célebres</div>
+            <ul class="milestones">
+              ${ch.milestones.map(m => `<li>${m}</li>`).join("")}
+            </ul>
+
+            <div class="subhead">Registro de antepasados de esta etapa</div>
+            <ul class="register-list">
+              ${ch.people.map(p => `
+                <li class="register-row">
+                  <div class="register-gen">
+                    <strong>${p.gen}</strong>
+                    ${p.years}
+                  </div>
+                  <div class="register-info">
+                    <h4>${p.name}</h4>
+                    <div class="register-place">${p.place}</div>
+                    <p class="register-bio">${p.bio}</p>
+                  </div>
+                </li>
+              `).join("")}
+            </ul>
+
+            <div class="continuity">${ch.continuity}</div>
+
+            <div class="ref-row">
+              ${ch.links.map(l => `
+                <a class="ref-link" href="${l.url}" target="_blank" rel="noopener noreferrer">
+                  ${l.label} ${ICONS.ext}
+                </a>
+              `).join("")}
+            </div>
+
+            ${pagerHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAlbum() {
+      return `
+        <section class="album-header">
+          <div class="kicker">Catálogo Visual · 1370 – 2026</div>
+          <h2>Archivo fotográfico y pictórico (25 láminas reales)</h2>
+          <p class="opening-lead" style="margin-bottom:0;">
+            Selección completa de pinturas de museo, retratos históricos, monumentos y ciudades vinculadas a las diecinueve generaciones. Seleccione cualquier lámina para abrirla en pantalla completa.
+          </p>
+        </section>
+        <div class="album-grid">
+          ${ALL_PLATES.map(ph => `
+            <figure class="mini-plate" data-plate="${ph.plateNumber}">
+              <div class="mini-plate-frame">
+                <img src="${ph.src}" alt="${ph.title}" loading="lazy" />
+                <span class="plate-expand" aria-hidden="true">${ICONS.zoom}</span>
+              </div>
+              <figcaption>
+                <span class="plate-num">Lámina ${ph.plateNumber} · Cap. ${ph.chapterRoman}</span>
+                <strong>${ph.title}</strong>
+                ${ph.desc}
+              </figcaption>
+            </figure>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function render() {
+      document.getElementById("tab-step").classList.toggle("active", viewMode === "step");
+      document.getElementById("tab-all").classList.toggle("active", viewMode === "all");
+      document.getElementById("tab-album").classList.toggle("active", viewMode === "album");
+      document.getElementById("opening-section").style.display = viewMode === "album" ? "none" : "grid";
+
+      renderRuler();
+
+      const stage = document.getElementById("stage");
+      if (viewMode === "album") {
+        stage.innerHTML = renderAlbum();
+      } else if (viewMode === "step") {
+        stage.innerHTML = renderChapter(CHAPTERS[currentIdx], currentIdx);
+      } else {
+        stage.innerHTML = CHAPTERS.map((ch, idx) => renderChapter(ch, idx)).join("");
+      }
+
+      stage.querySelectorAll("[data-go]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const next = Number(btn.dataset.go);
+          if (next >= 0 && next < CHAPTERS.length) {
+            currentIdx = next;
+            render();
+            document.getElementById("stage").scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      stage.querySelectorAll("[data-plate]").forEach(el => {
+        el.addEventListener("click", () => openLightboxByPlate(Number(el.dataset.plate)));
+      });
+    }
+
+    // NAVIGATION EVENTS
+    document.getElementById("tab-step").addEventListener("click", () => { viewMode = "step"; render(); });
+    document.getElementById("tab-all").addEventListener("click", () => { viewMode = "all"; render(); });
+    document.getElementById("tab-album").addEventListener("click", () => {
+      viewMode = "album";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("brand-link").addEventListener("click", e => {
+      e.preventDefault();
+      viewMode = "step";
+      currentIdx = 0;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("btn-font").addEventListener("click", e => {
+      textScale = (textScale + 1) % 3;
+      document.body.className = textClasses[textScale];
+      e.target.textContent = textLabels[textScale];
+    });
+
+    document.getElementById("btn-begin").addEventListener("click", () => {
+      viewMode = "step";
+      currentIdx = 0;
+      render();
+      document.getElementById("stage").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("btn-to-agea").addEventListener("click", () => {
+      viewMode = "step";
+      currentIdx = 4;
+      render();
+      document.getElementById("stage").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("opening-plate").addEventListener("click", () => {
+      const p = ALL_PLATES.find(x => x.src.includes("16_hermanos_agea_cordero"));
+      if (p) openLightboxByPlate(p.plateNumber);
+    });
+
+    // LIGHTBOX EVENTS
+    document.getElementById("lb-close").addEventListener("click", closeLightbox);
+    document.getElementById("lb-prev").addEventListener("click", () => openLightbox(lbIdx - 1));
+    document.getElementById("lb-next").addEventListener("click", () => openLightbox(lbIdx + 1));
+    document.getElementById("lightbox").addEventListener("click", e => {
+      if (e.target.id === "lightbox") closeLightbox();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (document.getElementById("lightbox").classList.contains("open")) {
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowRight") openLightbox(lbIdx + 1);
+        if (e.key === "ArrowLeft") openLightbox(lbIdx - 1);
+        return;
+      }
+      if (viewMode === "step") {
+        if (e.key === "ArrowRight" && currentIdx < CHAPTERS.length - 1) {
+          currentIdx++;
+          render();
+          document.getElementById("stage").scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (e.key === "ArrowLeft" && currentIdx > 0) {
+          currentIdx--;
+          render();
+          document.getElementById("stage").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
