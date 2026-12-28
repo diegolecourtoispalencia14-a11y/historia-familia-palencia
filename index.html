@@ -702,6 +702,161 @@
       gap: 32px 24px;
     }
 
+    /* 19-GENERATION PEDIGREE TREE VIEW */
+    .tree-shell {
+      padding: 36px 0 24px;
+    }
+
+    .tree-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--rule-strong);
+      margin-bottom: 18px;
+    }
+
+    .tree-title {
+      font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 400;
+      margin: 0 0 8px;
+      line-height: 1.15;
+    }
+
+    .tree-sub {
+      margin: 0;
+      max-width: 66ch;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    .tree-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tree-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .tree-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tree-legend i {
+      display: inline-block;
+      width: 14px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    .tree-viewport {
+      width: 100%;
+      overflow-x: auto;
+      background: #F7F5EE;
+      border: 1px solid var(--rule-strong);
+      padding: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tree-canvas-inner {
+      display: inline-block;
+      min-width: 100%;
+    }
+
+    .tree-drawer {
+      display: none;
+      margin-top: 20px;
+      padding: 20px 24px;
+      background: var(--paper-alt);
+      border: 1px solid var(--rule-strong);
+    }
+
+    .tree-drawer.open {
+      display: block;
+    }
+
+    .drawer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 16px;
+    }
+
+    .drawer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .drawer-photo {
+      width: 170px;
+      height: auto;
+      max-height: 160px;
+      object-fit: cover;
+      border: 1px solid var(--rule-strong);
+      background: var(--gallery-bg);
+      flex-shrink: 0;
+    }
+
+    .drawer-grid h3 {
+      font-family: "Iowan Old Style", Georgia, serif;
+      font-size: 22px;
+      margin: 0 0 4px;
+    }
+
+    .drawer-meta {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .drawer-grid p {
+      margin: 0 0 12px;
+      max-width: 64ch;
+      font-size: 15px;
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .drawer-jump {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .drawer-jump:hover { color: var(--accent-hover); }
+
     /* LIGHTBOX */
     .lightbox {
       position: fixed;
@@ -832,6 +987,7 @@
       <nav class="nav-group" aria-label="Navegación principal">
         <button id="tab-step" type="button" class="nav-tab active">Recorrido por etapas</button>
         <button id="tab-all" type="button" class="nav-tab">Cronología completa</button>
+        <button id="tab-tree" type="button" class="nav-tab">Árbol (19 gen.)</button>
         <button id="tab-album" type="button" class="nav-tab">Archivo fotográfico (25)</button>
         <button id="btn-font" type="button" class="font-toggle" aria-label="Cambiar tamaño de letra">A+ Letra</button>
       </nav>
@@ -857,8 +1013,11 @@
             Iniciar en 1370
             <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
           </button>
+          <button id="btn-to-tree" type="button" class="editorial-btn editorial-btn-secondary">
+            Ver árbol de 19 generaciones
+          </button>
           <button id="btn-to-agea" type="button" class="editorial-btn editorial-btn-secondary">
-            Ver el cuadro de los hermanos Agea (1847)
+            Cuadro de los hermanos Agea (1847)
           </button>
         </div>
       </div>
@@ -939,6 +1098,7 @@
     </div>
   </div>
 
+  <script src="arbol-genealogico.js"></script>
   <script>
     const ICONS = {
       prev: `<svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>`,
@@ -1546,7 +1706,7 @@
 
     function renderRuler() {
       const wrap = document.getElementById("ruler-wrap");
-      wrap.style.display = viewMode === "album" ? "none" : "block";
+      wrap.style.display = (viewMode === "album" || viewMode === "tree") ? "none" : "block";
       const ruler = document.getElementById("ruler");
       ruler.innerHTML = CHAPTERS.map((ch, idx) => `
         <button type="button" class="ruler-item ${viewMode === "step" && idx === currentIdx ? "active" : ""}" data-ridx="${idx}">
@@ -1751,13 +1911,17 @@
     function render() {
       document.getElementById("tab-step").classList.toggle("active", viewMode === "step");
       document.getElementById("tab-all").classList.toggle("active", viewMode === "all");
+      document.getElementById("tab-tree").classList.toggle("active", viewMode === "tree");
       document.getElementById("tab-album").classList.toggle("active", viewMode === "album");
-      document.getElementById("opening-section").style.display = viewMode === "album" ? "none" : "grid";
+      document.getElementById("opening-section").style.display = (viewMode === "album" || viewMode === "tree") ? "none" : "grid";
 
       renderRuler();
 
       const stage = document.getElementById("stage");
-      if (viewMode === "album") {
+      if (viewMode === "tree") {
+        window.mountPedigreeTree(stage);
+        return;
+      } else if (viewMode === "album") {
         stage.innerHTML = renderAlbum();
       } else if (viewMode === "step") {
         stage.innerHTML = renderChapter(CHAPTERS[currentIdx], currentIdx);
@@ -1784,8 +1948,19 @@
     // NAVIGATION EVENTS
     document.getElementById("tab-step").addEventListener("click", () => { viewMode = "step"; render(); });
     document.getElementById("tab-all").addEventListener("click", () => { viewMode = "all"; render(); });
+    document.getElementById("tab-tree").addEventListener("click", () => {
+      viewMode = "tree";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
     document.getElementById("tab-album").addEventListener("click", () => {
       viewMode = "album";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("btn-to-tree").addEventListener("click", () => {
+      viewMode = "tree";
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
